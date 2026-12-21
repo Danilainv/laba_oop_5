@@ -168,7 +168,7 @@ public:
 		return { true, "" };
 	}
 	
-	bool restore(GameMemento& m);
+	bool restore(const GameMemento& m);
 
 	CommandResult loadGame(const std::string& filename) {
 		GameMemento m; std::string err;

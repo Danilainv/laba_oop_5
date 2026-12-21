@@ -26,7 +26,7 @@ CommandResult GameFacade::processInput(const std::string& line) {
     return cmd->execute(*this);
 }
 
-bool GameFacade::restore(GameMemento& m) {
+bool GameFacade::restore(const GameMemento& m) {
 
 	if (m.map.width <= 0 || m.map.height <= 0) return false;
 	if ((int)m.map.TerrainType.size() != m.map.height) return false;
