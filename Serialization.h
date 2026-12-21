@@ -81,7 +81,7 @@ inline std::string serializeMemento(const GameMemento& m) {
 
     os << '{';
 
-    // ---- units ----
+    
     os << "\"units\":[";
     for (size_t i = 0; i < m.units.size(); ++i) {
         const UnitData& u = m.units[i];
@@ -102,7 +102,7 @@ inline std::string serializeMemento(const GameMemento& m) {
     }
     os << "],";
 
-    // ---- bases ----
+   
     os << "\"bases\":[";
     for (size_t i = 0; i < m.bases.size(); ++i) {
         const BaseData& b = m.bases[i];
@@ -121,7 +121,7 @@ inline std::string serializeMemento(const GameMemento& m) {
     }
     os << "],";
 
-    // ---- map ----
+    
     os << "\"map\":{"
         << "\"width\":" << m.map.width << ','     
         << "\"height\":" << m.map.height << ','
@@ -133,7 +133,7 @@ inline std::string serializeMemento(const GameMemento& m) {
     }
     os << "]},";
 
-    // ---- neutral objects ----
+
     os << "\"objects\":[";
     for (size_t i = 0; i < m.objects.size(); ++i) {
         const NeutralObjectsData& o = m.objects[i];
@@ -148,7 +148,7 @@ inline std::string serializeMemento(const GameMemento& m) {
     }
     os << "],";
 
-    // ---- buildings ----
+    
     os << "\"buildings\":[";
     for (size_t i = 0; i < m.buildings.size(); ++i) {
         const BuildingData& b = m.buildings[i];
@@ -160,12 +160,12 @@ inline std::string serializeMemento(const GameMemento& m) {
     }
     os << "],";
 
-    // ---- progress ----
+    
     os << "\"progress\":{"
         << "\"unitIdCount\":" << m.progress.unitIdCount
         << "},";
 
-    // ---- meta ----
+    
     os << "\"version\":" << m.version;
 
     os << '}';

@@ -1,7 +1,7 @@
 #include "GameFacade.h"
 
-#include "CommandHendler.h"   // полный CommandHehehehendler
-#include "Commands.h"         // полный Command
+#include "CommandHendler.h"   
+#include "Commands.h"        
 
 GameFacade::~GameFacade() = default;
 
@@ -66,20 +66,20 @@ bool GameFacade::restore(GameMemento& m) {
 
 
 		for (const auto& u : m.units) {
-			auto creator = makeCreator(u.type);   // твой маппинг type -> Creator
-			if (!creator) return false;                       // неизвестный тип → отмена
+			auto creator = makeCreator(u.type);   
+			if (!creator) return false;                      
 			auto unit = creator->createUnit();
 			if (!unit) return false;
 
-			// восстановить поля (через restoreState / сеттеры)
-			unit->restoreState(u);          // см. ниже
+			
+			unit->restoreState(u);          
 			unit->setLogger(logger_);
-			unit->setOwner(newBase);        // если база есть
+			unit->setOwner(newBase);        
 			if (newBase) {
 				unit->attachObserver(newBase);
 				newBase->registerUnit(unit.get());
 			}
-			// addUnitRaw, чтобы не перезаписать id
+			
 			newField.addUnitRaw(std::move(unit));
 		}
 
@@ -104,9 +104,8 @@ bool GameFacade::restore(GameMemento& m) {
 
 		field_ = std::move(newField);
 	}
-	catch (const std::exception&) {
-		return false;
-	}
+	catch (const std::runtime_error&) { throw; }
+	catch (const std::exception& e) { throw std::runtime_error(std::string("restore failed: ") + e.what()); }
 
 	return true;
 

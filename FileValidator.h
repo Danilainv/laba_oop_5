@@ -27,7 +27,7 @@ public :
 		catch (...) {
 			return false;
 		}
-	}
+	}	
 
 
 	inline static bool validateChecksum(std::istream& is, const std::string& body) {
